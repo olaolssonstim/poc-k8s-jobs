@@ -28,6 +28,12 @@ make test-ingest
 
 # Trigger report generation
 make test-report
+
+# Regenerate testdata/ingest_1000.json
+make gen-testdata
+
+# Send the large test payload (1000 works, 5000 usages) to the API
+make ingest-testdata
 ```
 
 Go commands:
@@ -74,3 +80,4 @@ Key schema relationships: `works` ←→ `ips` (many-to-many via `work_ips`), `u
 - `handlers/` — HTTP handlers (thin, delegate to store or jobs client)
 - `jobs/` — Kubernetes Job creation
 - `db/` — connection + auto-migration
+- `scripts/` — development utilities (not part of the application); `gen-testdata` generates a large ingest payload
