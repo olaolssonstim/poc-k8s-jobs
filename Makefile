@@ -65,3 +65,13 @@ test-ingest:
 ## test-report: Trigger a report generation Kubernetes Job
 test-report:
 	curl -s -X POST http://localhost:30080/reports/generate | jq .
+
+## gen-testdata: Regenerate testdata/ingest_1000.json
+gen-testdata:
+	go run ./cmd/gen-testdata > testdata/ingest_1000.json
+
+## ingest-testdata: Send testdata/ingest_1000.json to the API
+ingest-testdata:
+	curl -s -X POST http://localhost:30080/ingest \
+	  -H 'Content-Type: application/json' \
+	  -d @testdata/ingest_1000.json | jq .
