@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: poc-k8s-jobs-api
+  namespace: poc-k8s-jobs
+  labels:
+    app: poc-k8s-jobs
+    component: api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: poc-k8s-jobs
+      component: api
+  template:
+    metadata:
+      labels:
+        app: poc-k8s-jobs
+        component: api
+    spec:
+      serviceAccountName: poc-k8s-jobs-api
+      containers:
+        - name: api
+          image: poc-k8s-jobs:latest
+          # Never pull from a registry — use the locally built Docker Desktop image.
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8080
+          env:
+            - name: DB_DSN
+              valueFrom:
+                secretKeyRef:
+                  name: poc-k8s-jobs-secret
+                  key: db-dsn
+            - name: K8S_NAMESPACE
+              value: poc-k8s-jobs
+            - name: WORKER_IMAGE
+              value: poc-k8s-jobs:latest
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 20

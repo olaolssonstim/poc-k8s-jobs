@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: poc-k8s-jobs-api
+  namespace: poc-k8s-jobs
+spec:
+  selector:
+    app: poc-k8s-jobs
+    component: api
+  # NodePort exposes the API on localhost:30080 via Docker Desktop.
+  type: NodePort
+  ports:
+    - port: 80
+      targetPort: 8080
+      nodePort: 30080
