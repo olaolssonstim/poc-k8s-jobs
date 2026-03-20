@@ -68,7 +68,7 @@ test-report:
 
 ## gen-testdata: Regenerate testdata/ingest_1000.json
 gen-testdata:
-	go run ./cmd/gen-testdata > testdata/ingest_1000.json
+	go run ./scripts/gen-testdata > testdata/ingest_1000.json
 
 ## ingest-testdata: Send testdata/ingest_1000.json to the API
 ingest-testdata:
