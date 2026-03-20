@@ -1,0 +1,9 @@
+# binaries
+/api
+/worker
+
+# go build cache
+*.test
+*.out
+
+.idea/vcs.xml
